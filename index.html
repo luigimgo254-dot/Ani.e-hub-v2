@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="AnimeHub — a live anime discovery app with real artwork, trailers, favorites and legal streaming links.">
+  <title>AnimeHub — Live Anime Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="logo" href="#home" aria-label="AnimeHub home"><span class="logo-mark">▶</span><span class="logo-text">Anime<span>Hub</span></span></a>
+    <nav aria-label="Primary navigation">
+      <a href="#home">Home</a>
+      <a href="#catalogue">Browse</a>
+      <a href="#favorites">Favorites</a>
+    </nav>
+    <div class="nav-actions">
+      <span id="apiState" class="api-state" aria-live="polite">Live</span>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <div class="brand-badge"><span>✦</span> BUILT FOR TRUE ANIME LOVERS</div>
+        <p class="eyebrow">LIVE CATALOGUE • REAL ARTWORK • TRAILERS</p>
+        <h1>Stream.<br>Discover.<br><span>Love Anime.</span></h1>
+        <p class="lead">Your ultimate destination for anime discovery. Search live titles, save favourites, explore trailers and find official ways to watch.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#catalogue">Watch Now <span>→</span></a>
+          <button class="btn secondary" id="randomBtn" type="button">Surprise Me <span>✦</span></button>
+        </div>
+        <div class="feature-row" aria-label="AnimeHub features">
+          <div><span>▷</span><b>Watch<br>Trailers</b></div>
+          <div><span>♡</span><b>Save<br>Favorites</b></div>
+          <div><span>⌕</span><b>Advanced<br>Search</b></div>
+          <div><span>⌘</span><b>Smart<br>Filters</b></div>
+          <div><span>☾</span><b>Dark<br>Mode</b></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="AnimeHub preview">
+        <div class="hero-visual-glow"></div>
+        <img src="animehub-hero.png" alt="AnimeHub dashboard preview with anime artwork" loading="eager">
+        <div class="hero-counter"><strong id="count">—</strong><span>titles loaded</span></div>
+      </div>
+    </section>
+
+    <section id="catalogue" class="section catalogue-section">
+      <div class="section-head">
+        <div><p class="eyebrow">CATALOGUE</p><h2>Anime Collection</h2></div>
+        <div class="controls">
+          <label class="search-wrap"><span class="sr-only">Search anime</span><input id="search" type="search" placeholder="Search anime…" autocomplete="off"></label>
+          <select id="sort" aria-label="Sort titles">
+            <option value="score-desc">Top scored</option>
+            <option value="title-asc">Title A–Z</option>
+            <option value="year-desc">Newest</option>
+            <option value="members-desc">Most popular</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-row" aria-label="Anime filters">
+        <button class="filter-chip active" data-filter="all" type="button">All</button>
+        <button class="filter-chip" data-filter="airing" type="button">Currently Airing</button>
+        <button class="filter-chip" data-filter="tv" type="button">TV</button>
+        <button class="filter-chip" data-filter="movie" type="button">Movies</button>
+        <button class="filter-chip" data-filter="favorite" type="button">Favorites</button>
+      </div>
+      <div id="status" class="status" aria-live="polite">Loading anime data…</div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <div class="load-more-wrap"><button id="loadMoreBtn" class="btn secondary" type="button">Load more</button></div>
+    </section>
+
+    <section id="favorites" class="section platforms">
+      <div class="section-head">
+        <div><p class="eyebrow">YOUR LIBRARY</p><h2>Saved Favorites</h2></div>
+      </div>
+      <p id="favoriteHint">Save anime from the cards to build your own collection on this device.</p>
+      <div id="favoriteGrid" class="grid mini-grid"></div>
+    </section>
+
+    <section id="platforms" class="section platform-section">
+      <p class="eyebrow">LEGAL WATCHING</p>
+      <h2>Where to watch</h2>
+      <p class="section-copy">Streaming availability changes by country. AnimeHub uses provider data when available and falls back to a JustWatch search for your chosen title.</p>
+      <div class="platform-grid">
+        <a href="https://www.crunchyroll.com/" target="_blank" rel="noopener noreferrer">Crunchyroll <span>↗</span></a>
+        <a href="https://www.netflix.com/" target="_blank" rel="noopener noreferrer">Netflix <span>↗</span></a>
+        <a href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer">Prime Video <span>↗</span></a>
+        <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch <span>↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <div class="backdrop" data-close></div>
+    <article class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" data-close type="button" aria-label="Close dialog">×</button>
+      <div id="modalLoading" class="modal-loading" hidden>Loading title details…</div>
+      <img id="modalBanner" class="modal-banner" alt="">
+      <div class="modal-content">
+        <div class="modal-top">
+          <img id="modalPoster" class="modal-poster" alt="">
+          <div>
+            <p id="modalMeta" class="meta"></p>
+            <h2 id="modalTitle"></h2>
+            <p id="modalSynopsis"></p>
+            <div id="modalGenres" class="tag-row"></div>
+          </div>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div id="trailerWrap" class="trailer-wrap" hidden>
+          <div class="subhead"><h3>Trailer</h3><span id="trailerLabel" class="meta"></span></div>
+          <iframe id="trailer" title="Anime trailer" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <a id="trailerExternal" class="text-link" target="_blank" rel="noopener noreferrer" hidden>Open trailer on YouTube ↗</a>
+        </div>
+        <div class="watch-panel">
+          <div><h3>Where can I watch it?</h3><p id="watchStatus" class="meta">Checking provider availability…</p></div>
+          <div id="providerList" class="provider-list"></div>
+        </div>
+        <div class="watch-row">
+          <button id="favoriteBtn" class="btn secondary" type="button">☆ Save Favorite</button>
+          <a id="watchBtn" class="btn primary" target="_blank" rel="noopener noreferrer">JustWatch Search ↗</a>
+          <a id="infoBtn" class="btn secondary" target="_blank" rel="noopener noreferrer">MyAnimeList ↗</a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <template id="emptyTemplate">
+    <div class="empty-state"><div class="empty-icon">⌕</div><h3>No anime found</h3><p>Try a different title, filter or search term.</p></div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
